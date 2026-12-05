@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekskul Komputer MIN 5 Sukabumi | Belajar Word, Excel & PowerPoint</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        kid: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        madrasah: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        ceria: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    boxShadow: {
+                        'elevated': '0 20px 35px -10px rgba(6, 78, 59, 0.12), 0 8px 15px -6px rgba(6, 78, 59, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.28s ease-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-certificate-area, #printable-certificate-area * {
+                visibility: visible;
+            }
+            #printable-certificate-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 24px;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-madrasah-200 selection:text-madrasah-900">
+
+    <!-- NAVBAR UTAMA -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Identitas Madrasah -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-madrasah-600 to-emerald-800 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i class="fa-solid fa-laptop-code text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-kid font-bold text-base sm:text-lg text-slate-900 truncate">Ekskul Komputer</span>
+                            <span id="network-status-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Online
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium truncate">MIN 5 Sukabumi • Senin, 14.30 WIB • Pembina: Yudiansyah</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Tab Utama -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/70">
+                    <button onclick="switchTab('word')" id="nav-word" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 bg-blue-600 text-white shadow-xs">
+                        <span class="w-4 h-4 rounded bg-white/20 flex items-center justify-center text-[10px]">W</span> Word
+                    </button>
+                    <button onclick="switchTab('excel')" id="nav-excel" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <span class="w-4 h-4 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px]">X</span> Excel
+                    </button>
+                    <button onclick="switchTab('ppt')" id="nav-ppt" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <span class="w-4 h-4 rounded bg-orange-100 text-orange-700 flex items-center justify-center text-[10px]">P</span> PowerPoint
+                    </button>
+                    <button onclick="switchTab('simulator')" id="nav-simulator" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-flask text-purple-500"></i> Lab Praktik
+                    </button>
+                    <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-trophy text-amber-500"></i> Kuis & Sertifikat
+                    </button>
+                </nav>
+
+                <!-- Tombol Ruang Guru & Logout Guru -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openTeacherGate()" id="teacher-portal-btn" class="px-3.5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition-all shrink-0">
+                        <i class="fa-solid fa-user-shield text-ceria-400"></i>
+                        <span class="hidden lg:inline" id="teacher-btn-label">Ruang Guru</span>
+                    </button>
+
+                    <button onclick="logoutTeacher()" id="header-teacher-logout-btn" title="Logout Akun Guru" class="hidden px-3 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm items-center gap-1.5 transition-all shrink-0">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden lg:inline">Logout Guru</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Mobile -->
+            <div class="flex md:hidden items-center gap-1.5 pb-3 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('word')" id="mnav-word" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0">Word</button>
+                <button onclick="switchTab('excel')" id="mnav-excel" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Excel</button>
+                <button onclick="switchTab('ppt')" id="mnav-ppt" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 shrink-0">PowerPoint</button>
+                <button onclick="switchTab('simulator')" id="mnav-simulator" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Lab Praktik</button>
+                <button onclick="switchTab('quiz')" id="mnav-quiz" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 shrink-0">Kuis & Sertifikat</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION & IDENTITAS AKUN -->
+    <section class="bg-gradient-to-br from-madrasah-900 via-emerald-900 to-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <!-- Banner Hak Akses Aktif -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span id="role-badge-pill" class="px-2.5 py-0.5 rounded-full bg-madrasah-500/20 text-emerald-300 border border-emerald-400/30 font-extrabold uppercase tracking-wider">
+                            <i class="fa-solid fa-user-graduate mr-1"></i> Mode Siswa
+                        </span>
+                        <span id="role-permission-desc" class="text-emerald-100/90 text-[11px] sm:text-xs">
+                            Hak Akses Terbatas: <strong>Belajar Materi, Praktik, Absen Kehadiran, Kuis & Cetak Sertifikat Pribadi</strong>
+                        </span>
+                    </div>
+
+                    <h1 id="greeting-student" class="font-kid text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                        Semangat belajar, Siswa MIN 5 Sukabumi!
+                    </h1>
+                    <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+                        Pertemuan Rutin <strong>Setiap Hari Senin Pukul 14.30 WIB</strong> bersama <strong>Bapak Yudiansyah</strong>. Pilih akunmu terlebih dahulu agar progres latihan dan kehadiran tersimpan rapi!
+                    </p>
+
+                    <!-- Bar Identitas Akun Siswa Terstruktur -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 max-w-2xl shadow-lg">
+                        <div class="flex-1 flex items-center gap-2.5 bg-white/95 text-slate-800 px-3.5 py-2.5 rounded-xl shadow-inner">
+                            <div id="student-avatar-badge" class="w-9 h-9 rounded-xl bg-madrasah-600 text-white font-kid font-bold flex items-center justify-center text-sm shrink-0">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Akun Peserta Aktif</div>
+                                <div id="active-student-account-label" class="text-xs sm:text-sm font-bold text-slate-900 truncate">Belum Masuk Akun Siswa</div>
+                            </div>
+                            <button onclick="openStudentLoginModal()" id="student-switch-btn" class="px-3 py-1.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white text-xs font-bold shadow-xs shrink-0 transition-colors">
+                                <i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk Siswa
+                            </button>
+                            <button onclick="logoutStudentAccount()" id="student-logout-btn" title="Keluar dari Akun Siswa" class="hidden px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold shrink-0 transition-colors">
+                                <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/10 text-xs shrink-0">
+                            <i class="fa-solid fa-star text-ceria-400 text-lg"></i>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold">Total Bintang</div>
+                                <div class="font-kid font-bold text-base text-white"><span id="total-stars-count">0</span> Bintang</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Rapor Progres Ekskulku -->
+                <div class="bg-white text-slate-800 rounded-3xl p-5 shadow-elevated w-full lg:w-96 border border-emerald-100 shrink-0">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-madrasah-100 text-madrasah-700 flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </span>
+                            <div>
+                                <h2 class="font-kid font-bold text-sm text-slate-900">Rapor Progres Ekskulku</h2>
+                                <p class="text-[11px] text-slate-500">Capaian Kurikulum Office</p>
+                            </div>
+                        </div>
+                        <span id="overall-percent-badge" class="px-2.5 py-1 rounded-xl bg-madrasah-50 text-madrasah-700 font-extrabold text-xs border border-madrasah-200">0%</span>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-blue-700"><i class="fa-solid fa-file-word mr-1"></i> MS Word</span>
+                                <span id="word-progress-text" class="text-slate-600">0/24</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="word-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-emerald-700"><i class="fa-solid fa-file-excel mr-1"></i> MS Excel</span>
+                                <span id="excel-progress-text" class="text-slate-600">0/20</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="excel-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-orange-600"><i class="fa-solid fa-file-powerpoint mr-1"></i> MS PowerPoint</span>
+                                <span id="ppt-progress-text" class="text-slate-600">0/18</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="ppt-progress-bar" class="h-full bg-orange-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                        <span class="text-slate-500">Status Kuis: <strong id="quiz-stat-badge" class="text-amber-600">Belum Ujian</strong></span>
+                        <button id="hero-reset-progress-btn" onclick="openResetConfirmModal()" class="hidden items-center gap-1 text-red-600 hover:text-red-700 font-bold">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Progres
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- TAB 1: BELAJAR MICROSOFT WORD -->
+        <section id="tab-word" class="tab-panel active space-y-6">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">Kurikulum Pengolah Kata • Referensi ITKoding</span>
+                    <h2 class="font-kid text-2xl font-bold">Belajar Microsoft Word dari Nol</h2>
+                    <p class="text-xs sm:text-sm text-blue-100 mt-1">Klik setiap topik untuk melihat ilustrasi layar, langkah praktik, tombol pintas (shortcut), dan misi latihan!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="word-search" oninput="renderWordModules()" placeholder="Cari materi Word..." class="px-3.5 py-2 rounded-xl text-xs text-slate-800 bg-white/95 focus:outline-none focus:ring-2 focus:ring-ceria-400 w-48 sm:w-56">
+                </div>
+            </div>
+            <div id="word-modules-container" class="space-y-6"></div>
+        </section>
+
+        <!-- TAB 2: BELAJAR MICROSOFT EXCEL -->
+        <section id="tab-excel" class="tab-panel space-y-6">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-3xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">Kurikulum Pengolah Angka • Referensi ITKoding</span>
+                    <h2 class="font-kid text-2xl font-bold">Belajar Microsoft Excel untuk Pemula</h2>
+                    <p class="text-xs sm:text-sm text-emerald-100 mt-1">Kuasai sel, baris, kolom, tabel nilai, hingga rumus ajaib SUM, AVERAGE, MAX, MIN, dan IF!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="excel-search" oninput="renderExcelModules()" placeholder="Cari materi Excel..." class="px-3.5 py-2 rounded-xl text-xs text-slate-800 bg-white/95 focus:outline-none focus:ring-2 focus:ring-ceria-400 w-48 sm:w-56">
+                </div>
+            </div>
+            <div id="excel-modules-container" class="space-y-6"></div>
+        </section>
+
+        <!-- TAB 3: BELAJAR MICROSOFT POWERPOINT -->
+        <section id="tab-ppt" class="tab-panel space-y-6">
+            <div class="bg-gradient-to-r from-orange-500 to-rose-600 rounded-3xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">Kurikulum Presentasi Kreatif</span>
+                    <h2 class="font-kid text-2xl font-bold">Belajar Microsoft PowerPoint Interaktif</h2>
+                    <p class="text-xs sm:text-sm text-orange-100 mt-1">Buat slide presentasi menarik, sisipkan gambar & SmartArt, atur transisi Morph, animasi, dan tayangkan!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="ppt-search" oninput="renderPptModules()" placeholder="Cari materi PowerPoint..." class="px-3.5 py-2 rounded-xl text-xs text-slate-800 bg-white/95 focus:outline-none focus:ring-2 focus:ring-ceria-400 w-48 sm:w-56">
+                </div>
+            </div>
+            <div id="ppt-modules-container" class="space-y-6"></div>
+        </section>
+
+        <!-- TAB 4: LAB PRAKTIK INTERAKTIF -->
+        <section id="tab-simulator" class="tab-panel space-y-8">
+            <!-- Simulator 1: MS Word -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-blue-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-file-word text-xl"></i>
+                        <div>
+                            <h3 class="font-kid font-bold text-base">Simulator Mini Microsoft Word</h3>
+                            <p class="text-[11px] text-blue-100">Latihan mengetik, menebalkan huruf (Bold), miring, garis bawah, dan perataan paragraf</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-bold">Jumlah Kata: <span id="word-sim-count">0</span></span>
+                </div>
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2">
+                    <button onclick="execCmd('bold')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 font-bold text-xs">B</button>
+                    <button onclick="execCmd('italic')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 italic text-xs">I</button>
+                    <button onclick="execCmd('underline')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 underline text-xs">U</button>
+                    <button onclick="execCmd('justifyLeft')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 text-xs"><i class="fa-solid fa-align-left"></i></button>
+                    <button onclick="execCmd('justifyCenter')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 text-xs"><i class="fa-solid fa-align-center"></i></button>
+                    <button onclick="execCmd('justifyRight')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 text-xs"><i class="fa-solid fa-align-right"></i></button>
+                    <button onclick="resetEditor()" class="ml-auto px-3 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 text-xs font-bold">Reset Teks</button>
+                </div>
+                <div class="p-6 bg-slate-100">
+                    <div id="word-sim-editor" contenteditable="true" class="bg-white min-h-[180px] p-6 rounded-2xl shadow-inner border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm leading-relaxed">
+                        <h3 class="font-bold text-lg text-center mb-2">LAPORAN KEGIATAN EKSKUL KOMPUTER</h3>
+                        <p>Assalamu'alaikum warahmatullahi wabarakatuh. Hari ini saya berlatih mengetik rapi menggunakan Microsoft Word di MIN 5 Sukabumi bersama Bapak Yudiansyah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator 2: MS Excel -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-emerald-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-file-excel text-xl"></i>
+                        <div>
+                            <h3 class="font-kid font-bold text-base">Lab Rumus Mini Microsoft Excel</h3>
+                            <p class="text-[11px] text-emerald-100">Ubah angka pada kolom nilai lalu klik tombol rumus untuk melihat hasil hitung otomatis!</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="applyExcelFormula('SUM')" class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 font-bold text-xs hover:bg-emerald-50">=SUM()</button>
+                        <button onclick="applyExcelFormula('AVERAGE')" class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 font-bold text-xs hover:bg-emerald-50">=AVERAGE()</button>
+                        <button onclick="applyExcelFormula('MAX')" class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 font-bold text-xs hover:bg-emerald-50">=MAX()</button>
+                        <button onclick="applyExcelFormula('MIN')" class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 font-bold text-xs hover:bg-emerald-50">=MIN()</button>
+                        <button onclick="applyExcelFormula('IF')" class="px-2.5 py-1 rounded-lg bg-ceria-400 text-slate-900 font-bold text-xs hover:bg-ceria-300">=IF(>=75)</button>
+                    </div>
+                </div>
+                <div class="p-6 overflow-x-auto">
+                    <table class="w-full text-xs border-collapse border border-slate-300">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 font-bold">
+                                <th class="border border-slate-300 p-2 w-10 text-center">#</th>
+                                <th class="border border-slate-300 p-2 text-left">A (Nama Siswa)</th>
+                                <th class="border border-slate-300 p-2 text-center">B (Nilai Praktik)</th>
+                                <th class="border border-slate-300 p-2 text-center">C (Keterangan IF)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="excel-sim-tbody"></tbody>
+                        <tfoot>
+                            <tr class="bg-emerald-50 font-extrabold text-emerald-900">
+                                <td class="border border-slate-300 p-2 text-center">fx</td>
+                                <td class="border border-slate-300 p-2" id="excel-formula-label">Rumus Aktif: =SUM(B1:B4)</td>
+                                <td class="border border-slate-300 p-2 text-center text-base" id="excel-formula-result">0</td>
+                                <td class="border border-slate-300 p-2 text-center text-slate-500">KKM = 75</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Simulator 3: MS PowerPoint -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-orange-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-file-powerpoint text-xl"></i>
+                        <div>
+                            <h3 class="font-kid font-bold text-base">Studio Slide Mini PowerPoint</h3>
+                            <p class="text-[11px] text-orange-100">Ganti tema warna slide dan ketik judul presentasi impianmu</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="setPptTheme('from-blue-600 to-indigo-800')" class="w-6 h-6 rounded-full bg-blue-600 border-2 border-white"></button>
+                        <button onclick="setPptTheme('from-emerald-600 to-teal-800')" class="w-6 h-6 rounded-full bg-emerald-600 border-2 border-white"></button>
+                        <button onclick="setPptTheme('from-orange-500 to-rose-700')" class="w-6 h-6 rounded-full bg-orange-500 border-2 border-white"></button>
+                        <button onclick="setPptTheme('from-purple-600 to-slate-900')" class="w-6 h-6 rounded-full bg-purple-600 border-2 border-white"></button>
+                    </div>
+                </div>
+                <div class="p-6 bg-slate-100">
+                    <div id="ppt-slide-canvas" class="max-w-2xl mx-auto aspect-video rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white p-8 flex flex-col items-center justify-center text-center shadow-xl transition-all duration-300">
+                        <span class="px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-3">Presentasi Siswa MIN 5 Sukabumi</span>
+                        <h2 contenteditable="true" class="font-kid text-2xl sm:text-3xl font-bold focus:outline-none focus:ring-2 focus:ring-white/50 rounded-lg px-2">Cita-Citaku Menjadi Ahli Komputer</h2>
+                        <p contenteditable="true" class="text-xs sm:text-sm text-white/85 mt-3 max-w-md focus:outline-none focus:ring-2 focus:ring-white/50 rounded-lg px-2">Klik teks ini untuk mengedit isi slide presentasimu secara langsung!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: KUIS CERDAS, ABSENSI & SERTIFIKAT PRIBADI SISWA -->
+        <section id="tab-quiz" class="tab-panel space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Kolom Kuis -->
+                <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="font-kid text-xl font-bold text-slate-900">Kuis Cerdas Ekskul Komputer</h2>
+                            <p class="text-xs text-slate-500">Pilih kategori soal untuk menguji pemahamanmu</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="selectQuizCategory('word')" id="qcat-word" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white">Word</button>
+                            <button onclick="selectQuizCategory('excel')" id="qcat-excel" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Excel</button>
+                            <button onclick="selectQuizCategory('ppt')" id="qcat-ppt" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">PowerPoint</button>
+                            <button onclick="selectQuizCategory('all')" id="qcat-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">🏆 Ujian Akhir</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-4"></div>
+                </div>
+
+                <!-- Kolom Absensi & Sertifikat Pribadi Siswa -->
+                <div class="space-y-6">
+                    <!-- Kartu Absensi Siswa -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-kid font-bold text-sm text-slate-900">Absensi Pertemuan Senin</h3>
+                                <p class="text-[11px] text-slate-500" id="today-date-label">Hari ini</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600">Pastikan kamu sudah masuk menggunakan akun & PIN 4 digitmu untuk mencatat kehadiran.</p>
+                        <button onclick="studentSelfCheckIn()" class="w-full py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold text-xs shadow-xs transition-colors">
+                            <i class="fa-solid fa-check-circle mr-1"></i> Absen Hadir Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Kartu Cetak Sertifikat Pribadi Siswa -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl border border-amber-200 p-5 shadow-sm space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-kid font-bold text-sm text-slate-900">Sertifikat Pribadi Siswa</h3>
+                                <p class="text-[11px] text-amber-800">Siap dicetak setelah menyelesaikan kuis</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600">Sertifikat menggunakan kop resmi MIN 5 Sukabumi dan tanda tangan pembina <strong>Bapak Yudiansyah</strong>.</p>
+                        <button onclick="openStudentCertificatePrint()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition-colors">
+                            <i class="fa-solid fa-print mr-1"></i> Lihat & Cetak Sertifikatku
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: DASHBOARD KHUSUS GURU (FULL ACCESS) -->
+        <section id="tab-guru" class="tab-panel space-y-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-ceria-400/20 text-ceria-300 text-xs font-extrabold">Panel Administrasi Pengajar • Full Access</span>
+                    <h2 class="font-kid text-2xl font-bold mt-2">Dashboard Guru Ekskul Komputer</h2>
+                    <p class="text-xs text-slate-300 mt-1">Kelola akun siswa, PIN, absensi Senin 14.30 WIB, kurikulum, bank soal, laporan JSON, dan cetak sertifikat.</p>
+                </div>
+                <button onclick="logoutTeacher()" class="px-4 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold self-start md:self-center">
+                    <i class="fa-solid fa-lock mr-1.5"></i> Kunci & Keluar
+                </button>
+            </div>
+
+            <!-- Sub-Navigasi Dashboard Guru -->
+            <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
+                <button onclick="switchGuruSubTab('siswa')" id="gsub-siswa" class="px-4 py-2 rounded-xl text-xs font-bold bg-madrasah-600 text-white">1. Kelola Siswa & PIN</button>
+                <button onclick="switchGuruSubTab('absensi')" id="gsub-absensi" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">2. Absensi Senin</button>
+                <button onclick="switchGuruSubTab('materi')" id="gsub-materi" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">3. Tambah Materi</button>
+                <button onclick="switchGuruSubTab('quiz')" id="gsub-quiz" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">4. Kelola Bank Soal</button>
+                <button onclick="switchGuruSubTab('laporan')" id="gsub-laporan" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">5. Laporan & Backup</button>
+                <button onclick="switchGuruSubTab('sertifikat')" id="gsub-sertifikat" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">6. Cetak Sertifikat</button>
+            </div>
+
+            <!-- Sub-Panel 1: Kelola Siswa -->
+            <div id="gpanel-siswa" class="guru-subpanel bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 flex-1">
+                        <input type="text" id="new-student-name" placeholder="Nama Lengkap Siswa" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        <select id="new-student-class" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            <option value="Kelas 4">Kelas 4</option>
+                            <option value="Kelas 5" selected>Kelas 5</option>
+                            <option value="Kelas 6">Kelas 6</option>
+                        </select>
+                        <input type="text" id="new-student-pin" maxlength="4" placeholder="PIN 4 Angka (cth: 1234)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        <button onclick="addStudentByTeacher()" class="px-4 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold text-xs">
+                            <i class="fa-solid fa-user-plus mr-1"></i> Daftarkan Siswa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                                <th class="p-3">Nama Siswa</th>
+                                <th class="p-3">Kelas</th>
+                                <th class="p-3">PIN</th>
+                                <th class="p-3">Progres Materi</th>
+                                <th class="p-3">Skor Kuis</th>
+                                <th class="p-3">Verifikasi Lab</th>
+                                <th class="p-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guru-students-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-Panel 2: Absensi Senin -->
+            <div id="gpanel-absensi" class="guru-subpanel hidden bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-kid font-bold text-base text-slate-900">Rekap Kehadiran Pertemuan Senin (14.30 WIB)</h3>
+                        <p class="text-xs text-slate-500">Tanggal aktif: <strong id="guru-attendance-date"></strong></p>
+                    </div>
+                    <button onclick="markAllPresentToday()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                        <i class="fa-solid fa-check-double mr-1"></i> Hadirkan Semua Hari Ini
+                    </button>
+                </div>
+                <div id="guru-attendance-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Sub-Panel 3: Tambah Materi -->
+            <div id="gpanel-materi" class="guru-subpanel hidden bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <h3 class="font-kid font-bold text-base text-slate-900">Tambahkan Topik Praktik Baru ke Kurikulum</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Aplikasi</label>
+                        <select id="gm-app" onchange="populateTeacherBabDropdown()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            <option value="word">Microsoft Word</option>
+                            <option value="excel">Microsoft Excel</option>
+                            <option value="ppt">Microsoft PowerPoint</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Bab</label>
+                        <select id="gm-bab" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"></select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Sub-Materi Baru</label>
+                        <input type="text" id="gm-title" placeholder="Contoh: Membuat Kartu Ucapan Hari Santri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Penjelasan & Langkah Praktik</label>
+                        <textarea id="gm-desc" rows="3" placeholder="Tuliskan langkah mudah untuk anak MI..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs"></textarea>
+                    </div>
+                </div>
+                <button onclick="addCustomTopicByTeacher()" class="px-5 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold text-xs">
+                    <i class="fa-solid fa-plus-circle mr-1"></i> Simpan ke Kurikulum Siswa
+                </button>
+            </div>
+
+            <!-- Sub-Panel 4: Kelola Bank Soal -->
+            <div id="gpanel-quiz" class="guru-subpanel hidden bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <h3 class="font-kid font-bold text-base text-slate-900">Tambah Soal Kuis Baru</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select id="gq-cat" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        <option value="word">Kategori: MS Word</option>
+                        <option value="excel">Kategori: MS Excel</option>
+                        <option value="ppt">Kategori: MS PowerPoint</option>
+                    </select>
+                    <select id="gq-ans" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        <option value="0">Kunci Jawaban: Pilihan A</option>
+                        <option value="1">Kunci Jawaban: Pilihan B</option>
+                        <option value="2">Kunci Jawaban: Pilihan C</option>
+                    </select>
+                    <input type="text" id="gq-question" placeholder="Tulis pertanyaan kuis..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                    <input type="text" id="gq-opt0" placeholder="Pilihan A" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                    <input type="text" id="gq-opt1" placeholder="Pilihan B" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                    <input type="text" id="gq-opt2" placeholder="Pilihan C" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                    <button onclick="addQuizQuestionByTeacher()" class="px-4 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold text-xs">
+                        <i class="fa-solid fa-plus mr-1"></i> Tambahkan Soal
+                    </button>
+                </div>
+                <div id="guru-quiz-list" class="space-y-2 pt-3 border-t border-slate-100"></div>
+            </div>
+
+            <!-- Sub-Panel 5: Laporan & Backup -->
+            <div id="gpanel-laporan" class="guru-subpanel hidden bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+                <h3 class="font-kid font-bold text-base text-slate-900">Cadangkan & Pulihkan Database Lab (JSON / CSV)</h3>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="exportStudentsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                        <i class="fa-solid fa-file-csv mr-1"></i> Unduh Rekap Nilai (.CSV)
+                    </button>
+                    <button onclick="exportFullDatabaseJSON()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+                        <i class="fa-solid fa-download mr-1"></i> Backup Full Database (.JSON)
+                    </button>
+                    <label class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs cursor-pointer">
+                        <i class="fa-solid fa-upload mr-1"></i> Restore Database (.JSON)
+                        <input type="file" accept=".json" onchange="importFullDatabaseJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Sub-Panel 6: Cetak Sertifikat Resmi -->
+            <div id="gpanel-sertifikat" class="guru-subpanel hidden bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="space-y-3 text-xs">
+                        <h3 class="font-kid font-bold text-base text-slate-900">Pengaturan Sertifikat</h3>
+                        <div>
+                            <label class="font-bold block mb-1">Pilih Siswa</label>
+                            <select id="cert-student-select" onchange="updateCertificatePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300"></select>
+                        </div>
+                        <div>
+                            <label class="font-bold block mb-1">Kop Baris 1</label>
+                            <input type="text" id="cert-kop1" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="font-bold block mb-1">Kop Baris 2</label>
+                            <input type="text" id="cert-kop2" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                        </div>
+                        <div>
+                            <label class="font-bold block mb-1">Nomor Sertifikat</label>
+                            <input type="text" id="cert-number" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="font-bold block mb-1">Kepala Madrasah</label>
+                                <input type="text" id="cert-head-name" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="font-bold block mb-1">NIP Kepala</label>
+                                <input type="text" id="cert-head-nip" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="font-bold block mb-1">Nama Instruktur</label>
+                                <input type="text" id="cert-teacher-name" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="font-bold block mb-1">NIP / Jabatan</label>
+                                <input type="text" id="cert-teacher-nip" oninput="saveAndRefreshCertSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-bold block mb-1">Predikat Kelulusan</label>
+                            <input type="text" id="cert-predicate" oninput="updateCertificatePreview()" value="SANGAT MEMUASKAN" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                        </div>
+                        <button onclick="window.print()" class="w-full py-3 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold shadow-md">
+                            <i class="fa-solid fa-print mr-1.5"></i> Cetak / Simpan PDF Sertifikat
+                        </button>
+                    </div>
+
+                    <!-- Pratinjau Sertifikat -->
+                    <div class="lg:col-span-2">
+                        <div id="printable-certificate-area" class="border-8 border-double border-madrasah-700 rounded-2xl p-8 bg-white text-center space-y-4 shadow-md relative overflow-hidden">
+                            <div class="border-b-2 border-slate-800 pb-3">
+                                <div id="prev-kop1" class="text-xs font-extrabold uppercase tracking-widest text-madrasah-800">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>
+                                <div id="prev-kop2" class="font-kid text-lg sm:text-xl font-bold text-slate-900">MADRASAH IBTIDAIYAH NEGERI 5 SUKABUMI</div>
+                            </div>
+                            <div class="pt-2">
+                                <h2 class="font-kid text-2xl sm:text-3xl font-bold text-madrasah-700 tracking-wide">SERTIFIKAT PENGHARGAAN</h2>
+                                <p id="prev-cert-number" class="text-xs text-slate-500 font-semibold mt-1">Nomor: 042/MIN.5-SMI/EKS-KOM/2026</p>
+                            </div>
+                            <p class="text-xs text-slate-600">Diberikan dengan bangga kepada:</p>
+                            <div id="prev-student-name" class="font-kid text-2xl sm:text-3xl font-bold text-slate-900 underline decoration-ceria-400 decoration-4 underline-offset-8 py-1">
+                                Nama Peserta Didik
+                            </div>
+                            <p id="prev-student-class" class="text-xs font-bold text-slate-600">Siswa Kelas 5 • MIN 5 Sukabumi</p>
+                            <p class="text-xs text-slate-700 max-w-lg mx-auto leading-relaxed">
+                                Telah mengikuti dan menyelesaikan Program Ekstrakurikuler Komputer (Microsoft Word, Microsoft Excel, dan Microsoft PowerPoint) dengan predikat <strong id="prev-predicate" class="text-madrasah-700">SANGAT MEMUASKAN</strong>.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6 pt-6 text-xs">
+                                <div>
+                                    <p class="text-slate-500">Mengetahui,</p>
+                                    <p class="font-bold text-slate-800">Kepala MIN 5 Sukabumi</p>
+                                    <div class="h-12"></div>
+                                    <p id="prev-head-name" class="font-bold underline text-slate-900">Kepala Madrasah, M.Pd.</p>
+                                    <p id="prev-head-nip" class="text-[11px] text-slate-500">NIP. 197805122005011004</p>
+                                </div>
+                                <div>
+                                    <p class="text-slate-500">Sukabumi, Desember 2026</p>
+                                    <p class="font-bold text-slate-800">Pembina Ekskul Komputer</p>
+                                    <div class="h-12"></div>
+                                    <p id="prev-teacher-name" class="font-bold underline text-slate-900">Yudiansyah</p>
+                                    <p id="prev-teacher-nip" class="text-[11px] text-slate-500">Instruktur IT MIN 5 Sukabumi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL LOGIN SISWA -->
+    <div id="student-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-kid font-bold text-lg text-slate-900">Masuk Akun Siswa</h3>
+                <button onclick="closeStudentLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">Pilih namamu dari daftar peserta ekskul dan masukkan PIN 4 digit yang diberikan Bapak Yudiansyah.</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Nama Siswa</label>
+                    <select id="login-student-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">PIN Pribadi (4 Angka)</label>
+                    <input type="password" id="login-student-pin" maxlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center tracking-widest font-bold text-base">
+                </div>
+                <button onclick="submitStudentLogin()" class="w-full py-3 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold text-xs shadow-md">
+                    <i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk & Mulai Belajar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN GURU -->
+    <div id="teacher-gate-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-kid font-bold text-lg text-slate-900">Akses Ruang Guru</h3>
+                <button onclick="closeTeacherGate()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">Masukkan kata sandi pengajar untuk mengelola data siswa, materi, kuis, dan sertifikat.</p>
+            <input type="password" id="teacher-password-input" placeholder="Masukkan sandi guru..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+            <button onclick="verifyTeacherPassword()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+                <i class="fa-solid fa-unlock-keyhole mr-1"></i> Buka Dashboard Guru
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL MATERI PRAKTIK -->
+    <div id="topic-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="modal-topic-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-100 text-blue-700">MS Word</span>
+                    <h3 id="modal-topic-title" class="font-kid font-bold text-lg text-slate-900 mt-1">Judul Topik</h3>
+                </div>
+                <button onclick="closeTopicModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <!-- Ilustrasi Visual Praktik -->
+            <div id="modal-topic-visual" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-center justify-center"></div>
+            <p id="modal-topic-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900">
+                <strong><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Misi Praktik:</strong>
+                <span id="modal-topic-mission">Coba praktikkan langkah di atas pada komputer lab!</span>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeTopicModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Tutup</button>
+                <button id="modal-toggle-done-btn" onclick="toggleActiveModalTopic()" class="px-5 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-bold text-xs shadow-sm">
+                    <i class="fa-solid fa-check mr-1"></i> Tandai Sudah Bisa (+1 Bintang)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold items-center gap-2.5 border border-white/10">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATASET KURIKULUM LENGKAP (WORD, EXCEL, POWERPOINT) & BANK SOAL
+        // =========================================================================
+        const wordCurriculumData = [
+            {
+                bab: "Bab 1: Dasar-Dasar Microsoft Word",
+                topics: [
+                    { id: "w1_1", title: "Pengertian & Fungsi Microsoft Word", desc: "Microsoft Word adalah program pengolah kata untuk membuat surat, laporan, cerita, dan tugas sekolah dengan rapi.", shortcut: "Win + R -> winword", mission: "Sebutkan 3 dokumen yang bisa dibuat di MS Word!" },
+                    { id: "w1_2", title: "Mengenal Bagian Tampilan MS Word", desc: "Kenali Title Bar, Ribbon Menu (Home, Insert, Layout), Ruler (penggaris), Lembar Kerja putih, dan Zoom di pojok kanan bawah.", shortcut: "Ctrl + F1 (Sembunyikan Ribbon)", mission: "Tunjukkan letak menu Home dan penggaris (Ruler) di layar." },
+                    { id: "w1_3", title: "Membuka & Menyimpan Dokumen (Save)", desc: "Simpan hasil ketikanmu secara berkala agar tidak hilang saat komputer dimatikan menggunakan menu File > Save atau tombol pintas.", shortcut: "Ctrl + S", mission: "Simpan dokumen latihanmu dengan nama: Latihan1_Namamu.docx" },
+                    { id: "w1_4", title: "Menutup Dokumen & Keluar Aplikasi", desc: "Pastikan dokumen sudah disimpan sebelum menekan tombol silang (X) merah di pojok kanan atas.", shortcut: "Alt + F4", mission: "Tutup dokumen dengan aman setelah menyimpannya." }
+                ]
+            },
+            {
+                bab: "Bab 2: Pengeditan Teks & Tombol Keyboard",
+                topics: [
+                    { id: "w2_1", title: "Fungsi Tombol Keyboard Penting", desc: "Gunakan Spacebar untuk spasi, Enter untuk baris baru, Backspace untuk menghapus ke kiri, dan Caps Lock untuk huruf besar semua.", shortcut: "Shift + Huruf", mission: "Ketik nama lengkapmu dengan huruf kapital di awal setiap kata." },
+                    { id: "w2_2", title: "Copy, Cut, dan Paste Teks", desc: "Salin teks tanpa menghapus dengan Copy, pindahkan teks dengan Cut, dan tempelkan dengan Paste.", shortcut: "Ctrl + C / X / V", mission: "Salin satu kalimat doa belajar menjadi 3 baris." },
+                    { id: "w2_3", title: "Membatalkan Perintah (Undo & Redo)", desc: "Salah hapus kalimat? Jangan panik! Gunakan tombol Undo untuk mengembalikan keadaan sebelumnya.", shortcut: "Ctrl + Z / Ctrl + Y", mission: "Hapus sebuah kata lalu kembalikan lagi memakai Ctrl + Z." },
+                    { id: "w2_4", title: "Mencari & Mengganti Kata (Find & Replace)", desc: "Temukan kata tertentu di dokumen panjang dengan cepat menggunakan fitur Find & Replace.", shortcut: "Ctrl + F / Ctrl + H", mission: "Gunakan Ctrl + H untuk mengganti kata 'Saya' menjadi 'Aku'." }
+                ]
+            },
+            {
+                bab: "Bab 3: Pengaturan Huruf (Font) & Paragraf",
+                topics: [
+                    { id: "w3_1", title: "Mengubah Jenis, Ukuran & Warna Huruf", desc: "Pilih jenis huruf seperti Calibri, Arial, atau Times New Roman, atur ukuran (12 pt), dan beri warna menarik.", shortcut: "Ctrl + Shift + P", mission: "Buat judul cerita berwarna biru dengan ukuran 16 pt." },
+                    { id: "w3_2", title: "Tebal (Bold), Miring (Italic) & Garis Bawah", desc: "Gunakan Bold untuk judul penting, Italic untuk istilah asing, dan Underline untuk penegasan.", shortcut: "Ctrl + B / I / U", mission: "Tebalkan kata 'MIN 5 Sukabumi' di dalam paragrafmu." },
+                    { id: "w3_3", title: "Perataan Teks (Kiri, Tengah, Kanan, Justify)", desc: "Judul biasanya memakai rata tengah (Center), sedangkan isi paragraf surat memakai rata kiri-kanan (Justify).", shortcut: "Ctrl + L / E / R / J", mission: "Atur judul di tengah dan isi cerita rata kiri-kanan." },
+                    { id: "w3_4", title: "Membuat Daftar Nomor & Simbol (Bullets)", desc: "Gunakan Bullets untuk daftar poin dan Numbering untuk langkah-langkah berurutan.", shortcut: "Ctrl + Shift + L", mission: "Buat daftar 5 nama teman sebangkumu memakai Numbering." }
+                ]
+            },
+            {
+                bab: "Bab 4: Halaman, Tabel & Gambar",
+                topics: [
+                    { id: "w4_1", title: "Mengatur Margin, Ukuran Kertas & Orientasi", desc: "Masuk ke tab Layout untuk memilih kertas A4 atau F4, serta orientasi tegak (Portrait) atau mendatar (Landscape).", shortcut: "Alt + P", mission: "Ubah orientasi kertas menjadi Landscape lalu kembalikan ke Portrait." },
+                    { id: "w4_2", title: "Menyisipkan & Mengatur Gambar", desc: "Klik Insert > Pictures untuk menambahkan foto, lalu atur Wrap Text agar gambar mudah digeser.", shortcut: "Alt + N + P", mission: "Masukkan satu gambar dan atur posisinya di tengah halaman." },
+                    { id: "w4_3", title: "Membuat & Mewarnai Tabel Jadwal", desc: "Klik Insert > Table, tentukan jumlah kolom dan baris untuk membuat jadwal piket atau jadwal pelajaran.", shortcut: "Alt + N + T", mission: "Buat tabel jadwal pelajaran hari Senin sampai Sabtu." },
+                    { id: "w4_4", title: "Mencetak Dokumen (Print Preview)", desc: "Periksa tampilan halaman sebelum dicetak ke printer agar tidak ada bagian yang terpotong.", shortcut: "Ctrl + P", mission: "Buka jendela Print Preview dan periksa batas tepi kertas." }
+                ]
+            }
+        ];
+
+        const excelCurriculumData = [
+            {
+                bab: "Bab 1: Mengenal Lembar Kerja Microsoft Excel",
+                topics: [
+                    { id: "e1_1", title: "Pengertian Workbook, Worksheet & Sel", desc: "Excel terdiri dari kotak-kotak kecil bernama Sel (Cell) yang merupakan pertemuan Kolom (A, B, C) dan Baris (1, 2, 3).", shortcut: "Ctrl + N", mission: "Klik sel C5 dan perhatikan nama sel di Name Box pojok kiri atas." },
+                    { id: "e1_2", title: "Tipe Data Teks, Angka & Tanggal", desc: "Teks otomatis rata kiri, sedangkan angka dan tanggal otomatis rata kanan di dalam sel Excel.", shortcut: "Ctrl + ; (Tanggal)", mission: "Ketik namamu di sel A1 dan umurmu di sel B1." },
+                    { id: "e1_3", title: "Format Angka Ribuan, Rupiah & Persen", desc: "Gunakan tanda pemisah ribuan atau format mata uang Rp agar data keuangan kantin mudah dibaca.", shortcut: "Ctrl + Shift + $", mission: "Ubah angka 15000 menjadi format Rp 15.000." },
+                    { id: "e1_4", title: "Mengatur Lebar Kolom & Tinggi Baris", desc: "Seret batas antar huruf kolom di bagian atas agar tulisan panjang tidak terpotong.", shortcut: "Alt + H + O + I", mission: "Lebarkan kolom B agar muat menampung nama lengkap." }
+                ]
+            },
+            {
+                bab: "Bab 2: Tabel & Nomor Urut Otomatis",
+                topics: [
+                    { id: "e2_1", title: "Membuat Nomor Urut Otomatis (AutoFill)", desc: "Ketik angka 1 dan 2, blok keduanya, lalu tarik titik hijau kecil di pojok kanan bawah sel ke bawah!", shortcut: "Fill Handle", mission: "Buat nomor urut 1 sampai 15 secara otomatis dalam 3 detik." },
+                    { id: "e2_2", title: "Membuat Garis Tabel (All Borders)", desc: "Garis abu-abu tipis di Excel tidak ikut tercetak kecuali kamu memberinya All Borders di tab Home.", shortcut: "Alt + H + B + A", mission: "Beri garis batas All Borders pada tabel daftar belanja." },
+                    { id: "e2_3", title: "Menggabungkan Sel (Merge & Center)", desc: "Gabungkan beberapa sel di bagian atas untuk membuat judul tabel yang berada tepat di tengah.", shortcut: "Alt + H + M + C", mission: "Gabungkan sel A1 sampai D1 untuk judul daftar nilai." },
+                    { id: "e2_4", title: "Mengurutkan Data (Sort A-Z)", desc: "Urutkan nama siswa sesuai abjad atau urutkan nilai dari yang terbesar ke terkecil.", shortcut: "Alt + A + S + A", mission: "Urutkan daftar nama peserta ekskul dari huruf A ke Z." }
+                ]
+            },
+            {
+                bab: "Bab 3: Rumus & Fungsi Dasar Excel",
+                topics: [
+                    { id: "e3_1", title: "Operator Matematika (+, -, *, /)", desc: "Setiap rumus Excel wajib diawali tanda sama dengan (=). Gunakan * untuk kali dan / untuk bagi.", shortcut: "=", mission: "Hitung =25*4 di salah satu sel kosong." },
+                    { id: "e3_2", title: "Rumus Penjumlahan (=SUM)", desc: "Gunakan =SUM(B2:B10) untuk menjumlahkan seluruh angka dari sel B2 sampai B10 sekaligus.", shortcut: "Alt + =", mission: "Hitung total uang jajan selama 5 hari memakai =SUM()." },
+                    { id: "e3_3", title: "Rata-Rata, Tertinggi & Terendah", desc: "Gunakan =AVERAGE() untuk rata-rata, =MAX() untuk nilai tertinggi, dan =MIN() untuk nilai terendah.", shortcut: "fx Function", mission: "Cari nilai tertinggi dan rata-rata kelas di Lab Praktik." },
+                    { id: "e3_4", title: "Rumus Logika Lulus/Remedial (=IF)", desc: "Contoh: =IF(B2>=75, \"LULUS\", \"BELAJAR LAGI\") akan mengecek syarat nilai secara otomatis.", shortcut: "=IF()", mission: "Uji rumus =IF() pada simulator Excel di tab Lab Praktik!" }
+                ]
+            }
+        ];
+
+        const pptCurriculumData = [
+            {
+                bab: "Bab 1: Dasar Slide Microsoft PowerPoint",
+                topics: [
+                    { id: "p1_1", title: "Mengenal Slide & Layout Presentasi", desc: "PowerPoint digunakan untuk menyampaikan materi di depan kelas menggunakan lembaran layar yang disebut Slide.", shortcut: "Ctrl + M (Slide Baru)", mission: "Tambahkan 3 slide baru dengan tombol Ctrl + M." },
+                    { id: "p1_2", title: "Memilih Tema Desain (Design Themes)", desc: "Klik tab Design untuk memilih kombinasi warna dan latar belakang profesional secara instan.", shortcut: "Alt + G", mission: "Terapkan salah satu tema warna cerah pada presentasimu." },
+                    { id: "p1_3", title: "Tips Teks Singkat & Jelas di Slide", desc: "Jangan menaruh paragraf terlalu panjang di slide. Gunakan poin-poin singkat dengan ukuran huruf minimal 24 pt.", shortcut: "Ctrl + Shift + >", mission: "Buat 3 poin singkat tentang hobi dan cita-citamu." }
+                ]
+            },
+            {
+                bab: "Bab 2: Objek Visual, Transisi & Tayang Slide",
+                topics: [
+                    { id: "p2_1", title: "Menyisipkan Gambar, Shapes & SmartArt", desc: "Percantik slide dengan bentuk bangun datar (Shapes), ikon, dan bagan struktur organisasi (SmartArt).", shortcut: "Alt + N + SH", mission: "Buat bagan struktur pengurus kelas memakai SmartArt." },
+                    { id: "p2_2", title: "Efek Perpindahan Slide (Transitions)", desc: "Beri efek transisi halus seperti Fade, Push, atau Morph saat berpindah dari satu slide ke slide berikutnya.", shortcut: "Alt + K", mission: "Pasang transisi berbeda pada slide 1, 2, dan 3." },
+                    { id: "p2_3", title: "Animasi Objek & Menjalankan Slide Show", desc: "Atur urutan munculnya tulisan (Animations) lalu tayangkan layar penuh menggunakan tombol F5.", shortcut: "F5 / Shift + F5", mission: "Tekan F5 untuk menampilkan presentasi layar penuh!" }
+                ]
+            }
+        ];
+
+        let quizDatabase = [
+            { id: "q1", cat: "word", question: "Tombol pintas (shortcut) untuk menyimpan dokumen di Microsoft Word adalah...", options: ["Ctrl + S", "Ctrl + P", "Ctrl + C"], answer: 0 },
+            { id: "q2", cat: "word", question: "Ikon huruf 'B' tebal pada menu Home Microsoft Word berfungsi untuk...", options: ["Memiringkan huruf", "Menebalkan huruf", "Menggarisbawahi huruf"], answer: 1 },
+            { id: "q3", cat: "word", question: "Untuk membatalkan perintah terakhir yang salah ketik (Undo), kita menekan tombol...", options: ["Ctrl + Z", "Ctrl + A", "Ctrl + X"], answer: 0 },
+            { id: "q4", cat: "excel", question: "Setiap penulisan rumus di Microsoft Excel wajib diawali dengan tanda...", options: ["Tanda tanya (?)", "Sama dengan (=)", "Tanda pagar (#)"], answer: 1 },
+            { id: "q5", cat: "excel", question: "Rumus Excel yang digunakan untuk menjumlahkan sekumpulan angka adalah...", options: ["=MIN()", "=AVERAGE()", "=SUM()"], answer: 2 },
+            { id: "q6", cat: "excel", question: "Pertemuan antara Kolom B dan Baris 4 di Microsoft Excel disebut sel...", options: ["4B", "B4", "BB4"], answer: 1 },
+            { id: "q7", cat: "ppt", question: "Tombol keyboard untuk menayangkan presentasi PowerPoint layar penuh dari awal adalah...", options: ["F1", "F5", "F12"], answer: 1 },
+            { id: "q8", cat: "ppt", question: "Untuk menambahkan halaman slide baru di Microsoft PowerPoint, gunakan tombol...", options: ["Ctrl + M", "Ctrl + E", "Ctrl + U"], answer: 0 }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI & PENYIMPANAN LOKAL (PER-SISWA)
+        // =========================================================================
+        let studentsRoster = JSON.parse(localStorage.getItem('min5_students_roster') || 'null') || [
+            { id: 'stu_1', name: 'Ahmad Fauzan', className: 'Kelas 5', pin: '1234', verified: true },
+            { id: 'stu_2', name: 'Siti Aisyah Putri', className: 'Kelas 5', pin: '2345', verified: true },
+            { id: 'stu_3', name: 'Muhammad Rizky', className: 'Kelas 6', pin: '3456', verified: false },
+            { id: 'stu_4', name: 'Zahra Nabila', className: 'Kelas 4', pin: '4567', verified: false }
+        ];
+
+        let customTopics = JSON.parse(localStorage.getItem('min5_custom_topics') || '[]');
+        let attendanceRecords = JSON.parse(localStorage.getItem('min5_attendance') || '{}');
+        let certSettings = JSON.parse(localStorage.getItem('min5_cert_settings') || 'null') || {
+            kop1: 'KEMENTERIAN AGAMA REPUBLIK INDONESIA',
+            kop2: 'MADRASAH IBTIDAIYAH NEGERI 5 SUKABUMI',
+            number: '042/MIN.5-SMI/EKS-KOM/2026',
+            headName: 'Kepala Madrasah, M.Pd.',
+            headNip: 'NIP. 197805122005011004',
+            teacherName: 'Yudiansyah',
+            teacherNip: 'Instruktur IT MIN 5 Sukabumi'
+        };
+
+        let activeStudentId = localStorage.getItem('min5_active_student_id') || '';
+        let studentName = '';
+        let studentClass = 'Kelas 5';
+        let completedTopics = new Set();
+        let quizScoreData = { score: 0, total: 0, category: '' };
+        let isTeacherAuthenticated = sessionStorage.getItem('min5_teacher_auth') === 'true';
+        let activeModalTopicId = '';
+
+        // State Simulator Excel & Kuis
+        let excelSimRows = [
+            { name: 'Ahmad Fauzan', score: 88 },
+            { name: 'Siti Aisyah', score: 94 },
+            { name: 'M. Rizky', score: 72 },
+            { name: 'Zahra Nabila', score: 85 }
+        ];
+        let activeExcelFormula = 'SUM';
+        let currentQuizCategory = 'word';
+        let currentQuizIndex = 0;
+        let currentQuizCorrect = 0;
+
+        function getTodayISO() {
+            const d = new Date();
+            return d.toISOString().split('T')[0];
+        }
+
+        function saveRoster() {
+            localStorage.setItem('min5_students_roster', JSON.stringify(studentsRoster));
+        }
+
+        function getAllMergedCurriculum(app) {
+            const base = app === 'word' ? wordCurriculumData : (app === 'excel' ? excelCurriculumData : pptCurriculumData);
+            const cloned = JSON.parse(JSON.stringify(base));
+            customTopics.filter(ct => ct.app === app).forEach(ct => {
+                if (cloned[ct.babIndex]) {
+                    cloned[ct.babIndex].topics.push(ct.topic);
+                }
+            });
+            return cloned;
+        }
+
+        function loadActiveStudentState() {
+            const stu = studentsRoster.find(s => s.id === activeStudentId);
+            if (stu) {
+                studentName = stu.name;
+                studentClass = stu.className;
+                const saved = JSON.parse(localStorage.getItem(`min5_progress_${stu.id}`) || 'null');
+                completedTopics = new Set(saved?.completed || []);
+                quizScoreData = saved?.quiz || { score: 0, total: 0, category: '' };
+            } else {
+                studentName = '';
+                studentClass = 'Kelas 5';
+                completedTopics = new Set();
+                quizScoreData = { score: 0, total: 0, category: '' };
+            }
+        }
+
+        function persistActiveStudentState() {
+            if (!activeStudentId) return;
+            localStorage.setItem(`min5_progress_${activeStudentId}`, JSON.stringify({
+                completed: Array.from(completedTopics),
+                quiz: quizScoreData
+            }));
+        }
+
+        // =========================================================================
+        // 3. NAVIGASI TAB & HAK AKSES (SISWA VS GURU)
+        // =========================================================================
+        function switchTab(tabName) {
+            if (tabName === 'guru' && !isTeacherAuthenticated) {
+                openTeacherGate();
+                return;
+            }
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.add('active');
+
+            const colors = {
+                word: 'bg-blue-600 text-white shadow-xs',
+                excel: 'bg-emerald-600 text-white shadow-xs',
+                ppt: 'bg-orange-600 text-white shadow-xs',
+                simulator: 'bg-purple-600 text-white shadow-xs',
+                quiz: 'bg-amber-500 text-slate-900 shadow-xs',
+                guru: 'bg-slate-900 text-white shadow-xs'
+            };
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn && colors[tabName]) {
+                activeBtn.className = `nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 ${colors[tabName]}`;
+            }
+
+            if (tabName === 'guru') {
+                renderGuruStudentsTable();
+                renderGuruAttendance();
+                populateTeacherBabDropdown();
+                renderGuruQuizList();
+                populateCertStudentDropdown();
+            }
+        }
+
+        function updateRoleAccessBanner() {
+            const pill = document.getElementById('role-badge-pill');
+            const desc = document.getElementById('role-permission-desc');
+            const resetBtn = document.getElementById('hero-reset-progress-btn');
+            const headerTeacherLogoutBtn = document.getElementById('header-teacher-logout-btn');
+            const teacherLabel = document.getElementById('teacher-btn-label');
+
+            if (isTeacherAuthenticated) {
+                if (pill) {
+                    pill.className = 'px-2.5 py-0.5 rounded-full bg-ceria-400/20 text-ceria-300 border border-ceria-400/40 font-extrabold uppercase tracking-wider';
+                    pill.innerHTML = '<i class="fa-solid fa-crown mr-1"></i> Mode Guru (Full Access)';
+                }
+                if (desc) desc.innerHTML = 'Hak Akses Penuh: <strong>Kelola Siswa, PIN, Absensi, Kurikulum, Bank Soal, Backup & Pengaturan Sertifikat</strong>';
+                if (resetBtn) { resetBtn.classList.remove('hidden'); resetBtn.classList.add('flex'); }
+                if (headerTeacherLogoutBtn) { headerTeacherLogoutBtn.classList.remove('hidden'); headerTeacherLogoutBtn.classList.add('flex'); }
+                if (teacherLabel) teacherLabel.textContent = 'Dashboard Guru';
+            } else {
+                if (pill) {
+                    pill.className = 'px-2.5 py-0.5 rounded-full bg-madrasah-500/20 text-emerald-300 border border-emerald-400/30 font-extrabold uppercase tracking-wider';
+                    pill.innerHTML = '<i class="fa-solid fa-user-graduate mr-1"></i> Mode Siswa';
+                }
+                if (desc) desc.innerHTML = 'Hak Akses Terbatas: <strong>Belajar Materi, Praktik, Absen Kehadiran, Kuis & Cetak Sertifikat Pribadi</strong>';
+                if (resetBtn) { resetBtn.classList.add('hidden'); resetBtn.classList.remove('flex'); }
+                if (headerTeacherLogoutBtn) { headerTeacherLogoutBtn.classList.add('hidden'); headerTeacherLogoutBtn.classList.remove('flex'); }
+                if (teacherLabel) teacherLabel.textContent = 'Ruang Guru';
+            }
+        }
+
+        // =========================================================================
+        // 4. LOGIN & LOGOUT SISWA
+        // =========================================================================
+        function openStudentLoginModal() {
+            const sel = document.getElementById('login-student-select');
+            if (sel) {
+                sel.innerHTML = studentsRoster.map(s => `<option value="${s.id}">${s.name} (${s.className})</option>`).join('');
+            }
+            const pinInput = document.getElementById('login-student-pin');
+            if (pinInput) pinInput.value = '';
+            const modal = document.getElementById('student-login-modal');
+            if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+        }
+
+        function closeStudentLoginModal() {
+            const modal = document.getElementById('student-login-modal');
+            if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        }
+
+        function submitStudentLogin() {
+            const stuId = document.getElementById('login-student-select')?.value;
+            const pin = document.getElementById('login-student-pin')?.value.trim();
+            const stu = studentsRoster.find(s => s.id === stuId);
+            if (!stu) return showToast('Pilih nama siswa terlebih dahulu.');
+            if (stu.pin !== pin) return showToast('PIN salah! Minta bantuan Bapak Yudiansyah jika lupa PIN.');
+
+            activeStudentId = stu.id;
+            localStorage.setItem('min5_active_student_id', activeStudentId);
+
+            // Otomatis catat absensi hari ini
+            const today = getTodayISO();
+            if (!attendanceRecords[today]) attendanceRecords[today] = [];
+            if (!attendanceRecords[today].includes(stu.id)) {
+                attendanceRecords[today].push(stu.id);
+                localStorage.setItem('min5_attendance', JSON.stringify(attendanceRecords));
+            }
+
+            loadActiveStudentState();
+            updateStudentGreeting();
+            updateQuizStatBadge();
+            renderAllCurriculums();
+            updateProgressUI();
+            closeStudentLoginModal();
+            showToast(`Selamat datang, ${stu.name}! Kehadiran hari ini otomatis tercatat.`);
+        }
+
+        function logoutStudentAccount() {
+            try {
+                if (!activeStudentId) return;
+                const prevName = studentName || 'Siswa';
+                activeStudentId = '';
+                localStorage.removeItem('min5_active_student_id');
+                loadActiveStudentState();
+                updateStudentGreeting();
+                updateQuizStatBadge();
+                renderAllCurriculums();
+                updateProgressUI();
+                showToast(`Akun "${prevName}" telah logout. Komputer siap untuk siswa berikutnya.`);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function updateStudentGreeting() {
+            const greetEl = document.getElementById('greeting-student');
+            const accountLabel = document.getElementById('active-student-account-label');
+            const switchBtn = document.getElementById('student-switch-btn');
+            const logoutBtn = document.getElementById('student-logout-btn');
+            const avatarBadge = document.getElementById('student-avatar-badge');
+
+            if (studentName) {
+                if (greetEl) greetEl.textContent = `Semangat belajar, ${studentName} (${studentClass})!`;
+                if (accountLabel) accountLabel.textContent = `${studentName} • ${studentClass}`;
+                if (switchBtn) switchBtn.innerHTML = '<i class="fa-solid fa-repeat mr-1"></i> Ganti';
+                if (logoutBtn) logoutBtn.classList.remove('hidden');
+                if (avatarBadge) avatarBadge.textContent = studentName.charAt(0).toUpperCase();
+            } else {
+                if (greetEl) greetEl.textContent = 'Semangat belajar, Siswa MIN 5 Sukabumi!';
+                if (accountLabel) accountLabel.textContent = 'Belum Masuk Akun Siswa';
+                if (switchBtn) switchBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk Siswa';
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (avatarBadge) avatarBadge.innerHTML = '<i class="fa-solid fa-user-graduate"></i>';
+            }
+        }
+
+        function studentSelfCheckIn() {
+            if (!activeStudentId) {
+                openStudentLoginModal();
+                return showToast('Silakan masuk memakai akun dan PIN 4 digitmu terlebih dahulu.');
+            }
+            const today = getTodayISO();
+            if (!attendanceRecords[today]) attendanceRecords[today] = [];
+            if (!attendanceRecords[today].includes(activeStudentId)) {
+                attendanceRecords[today].push(activeStudentId);
+                localStorage.setItem('min5_attendance', JSON.stringify(attendanceRecords));
+            }
+            showToast(`Kehadiran ${studentName} pada ${today} berhasil tercatat!`);
+        }
+
+        function openStudentCertificatePrint() {
+            if (!activeStudentId) {
+                openStudentLoginModal();
+                return showToast('Masuk ke akun siswamu dulu untuk mencetak sertifikat pribadi.');
+            }
+            applyCertSettingsToPreview();
+            document.getElementById('prev-student-name').textContent = studentName;
+            document.getElementById('prev-student-class').textContent = `Siswa ${studentClass} • MIN 5 Sukabumi`;
+            document.getElementById('prev-predicate').textContent = quizScoreData.score >= 80 ? 'SANGAT MEMUASKAN' : 'BAIK & AKTIF';
+            window.print();
+        }
+
+        // =========================================================================
+        // 5. RENDER KURIKULUM & MODAL VISUAL PRAKTIK
+        // =========================================================================
+        function renderAllCurriculums() {
+            renderCurriculumSection('word', 'word-modules-container', 'word-search', 'blue');
+            renderCurriculumSection('excel', 'excel-modules-container', 'excel-search', 'emerald');
+            renderCurriculumSection('ppt', 'ppt-modules-container', 'ppt-search', 'orange');
+        }
+
+        function renderCurriculumSection(app, containerId, searchId, color) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const query = (document.getElementById(searchId)?.value || '').toLowerCase();
+            const chapters = getAllMergedCurriculum(app);
+
+            container.innerHTML = chapters.map((chap, idx) => {
+                const filtered = chap.topics.filter(t =>
+                    t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query)
+                );
+                if (filtered.length === 0) return '';
+                return `
+                    <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="font-kid font-bold text-base sm:text-lg text-slate-900">${chap.bab}</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-${color}-50 text-${color}-700">${filtered.length} Materi</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            ${filtered.map(t => {
+                                const isDone = completedTopics.has(t.id);
+                                return `
+                                    <div onclick="openTopicModal('${app}', '${t.id}')" class="group cursor-pointer p-4 rounded-2xl border ${isDone ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 hover:border-' + color + '-400 bg-white'} transition-all hover:shadow-md flex items-start justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="w-6 h-6 rounded-lg ${isDone ? 'bg-emerald-600 text-white' : 'bg-' + color + '-100 text-' + color + '-700'} flex items-center justify-center text-xs font-bold shrink-0">
+                                                    <i class="fa-solid ${isDone ? 'fa-check' : 'fa-play'} text-[10px]"></i>
+                                                </span>
+                                                <h4 class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-${color}-700">${t.title}</h4>
+                                            </div>
+                                            <p class="text-xs text-slate-500 line-clamp-2 pl-8">${t.desc}</p>
+                                        </div>
+                                        <span class="text-[10px] font-mono font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0">${t.shortcut || 'Praktik'}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function findTopicById(topicId) {
+            for (const app of ['word', 'excel', 'ppt']) {
+                const chapters = getAllMergedCurriculum(app);
+                for (const chap of chapters) {
+                    const found = chap.topics.find(t => t.id === topicId);
+                    if (found) return { app, topic: found };
+                }
+            }
+            return null;
+        }
+
+        function openTopicModal(app, topicId) {
+            const found = findTopicById(topicId);
+            if (!found) return;
+            activeModalTopicId = topicId;
+            const { topic } = found;
+
+            const badge = document.getElementById('modal-topic-badge');
+            const labelMap = { word: 'Microsoft Word', excel: 'Microsoft Excel', ppt: 'Microsoft PowerPoint' };
+            if (badge) badge.textContent = labelMap[app] || app.toUpperCase();
+
+            document.getElementById('modal-topic-title').textContent = topic.title;
+            document.getElementById('modal-topic-desc').textContent = topic.desc;
+            document.getElementById('modal-topic-mission').textContent = topic.mission || 'Praktikkan langkah di komputer lab bersama Pak Yudiansyah.';
+
+            // Ilustrasi Visual SVG Ramah Anak
+            const visualBox = document.getElementById('modal-topic-visual');
+            if (visualBox) {
+                const bg = app === 'word' ? '#eff6ff' : (app === 'excel' ? '#ecfdf5' : '#fff7ed');
+                const accent = app === 'word' ? '#2563eb' : (app === 'excel' ? '#059669' : '#ea580c');
+                visualBox.innerHTML = `
+                    <svg viewBox="0 0 360 110" class="w-full max-w-sm h-28 rounded-xl border border-slate-200 bg-white">
+                        <rect width="360" height="26" fill="${accent}"/>
+                        <circle cx="16" cy="13" r="4" fill="#fca5a5"/>
+                        <circle cx="28" cy="13" r="4" fill="#fde047"/>
+                        <circle cx="40" cy="13" r="4" fill="#86efac"/>
+                        <text x="56" y="17" fill="#ffffff" font-size="10" font-weight="bold">${labelMap[app]} - Lembar Praktik</text>
+                        <rect x="14" y="36" width="332" height="62" rx="8" fill="${bg}" stroke="${accent}" stroke-dasharray="4 2"/>
+                        <text x="180" y="62" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">${topic.title}</text>
+                        <text x="180" y="82" text-anchor="middle" fill="${accent}" font-size="10" font-weight="bold">Tombol Pintas: ${topic.shortcut || 'Menu Ribbon'}</text>
+                    </svg>
+                `;
+            }
+
+            const btn = document.getElementById('modal-toggle-done-btn');
+            const isDone = completedTopics.has(topicId);
+            btn.innerHTML = isDone
+                ? '<i class="fa-solid fa-rotate-left mr-1"></i> Batalkan Tanda Selesai'
+                : '<i class="fa-solid fa-check mr-1"></i> Tandai Sudah Bisa (+1 Bintang)';
+
+            const modal = document.getElementById('topic-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTopicModal() {
+            const modal = document.getElementById('topic-detail-modal');
+            if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        }
+
+        function toggleActiveModalTopic() {
+            if (!activeStudentId) {
+                closeTopicModal();
+                openStudentLoginModal();
+                return showToast('Silakan masuk memakai akun dan PIN siswamu terlebih dahulu!');
+            }
+            if (!activeModalTopicId) return;
+            if (completedTopics.has(activeModalTopicId)) {
+                completedTopics.delete(activeModalTopicId);
+                showToast('Tanda selesai dibatalkan.');
+            } else {
+                completedTopics.add(activeModalTopicId);
+                showToast('Hebat! +1 Bintang berhasil ditambahkan ke rapormu.');
+            }
+            persistActiveStudentState();
+            renderAllCurriculums();
+            updateProgressUI();
+            closeTopicModal();
+        }
+
+        function updateProgressUI() {
+            const wordAll = getAllMergedCurriculum('word').flatMap(c => c.topics);
+            const excelAll = getAllMergedCurriculum('excel').flatMap(c => c.topics);
+            const pptAll = getAllMergedCurriculum('ppt').flatMap(c => c.topics);
+
+            const wDone = wordAll.filter(t => completedTopics.has(t.id)).length;
+            const eDone = excelAll.filter(t => completedTopics.has(t.id)).length;
+            const pDone = pptAll.filter(t => completedTopics.has(t.id)).length;
+
+            const totalTopics = wordAll.length + excelAll.length + pptAll.length;
+            const totalDone = wDone + eDone + pDone;
+            const pct = totalTopics ? Math.round((totalDone / totalTopics) * 100) : 0;
+
+            document.getElementById('word-progress-text').textContent = `${wDone}/${wordAll.length}`;
+            document.getElementById('word-progress-bar').style.width = `${wordAll.length ? (wDone / wordAll.length) * 100 : 0}%`;
+
+            document.getElementById('excel-progress-text').textContent = `${eDone}/${excelAll.length}`;
+            document.getElementById('excel-progress-bar').style.width = `${excelAll.length ? (eDone / excelAll.length) * 100 : 0}%`;
+
+            document.getElementById('ppt-progress-text').textContent = `${pDone}/${pptAll.length}`;
+            document.getElementById('ppt-progress-bar').style.width = `${pptAll.length ? (pDone / pptAll.length) * 100 : 0}%`;
+
+            document.getElementById('overall-percent-badge').textContent = `${pct}%`;
+            document.getElementById('total-stars-count').textContent = totalDone;
+        }
+
+        function openResetConfirmModal() {
+            if (!isTeacherAuthenticated) return showToast('Hanya Guru yang dapat mereset progres.');
+            if (!activeStudentId) return showToast('Tidak ada akun siswa yang sedang aktif.');
+            completedTopics.clear();
+            quizScoreData = { score: 0, total: 0, category: '' };
+            persistActiveStudentState();
+            renderAllCurriculums();
+            updateProgressUI();
+            updateQuizStatBadge();
+            showToast(`Progres belajar ${studentName} telah direset oleh Guru.`);
+        }
+
+        // =========================================================================
+        // 6. SIMULATOR PRAKTIK (WORD, EXCEL, POWERPOINT)
+        // =========================================================================
+        function setupEditorListener() {
+            const ed = document.getElementById('word-sim-editor');
+            if (!ed) return;
+            const updateCount = () => {
+                const txt = ed.innerText.trim();
+                const count = txt ? txt.split(/\s+/).length : 0;
+                const badge = document.getElementById('word-sim-count');
+                if (badge) badge.textContent = count;
+            };
+            ed.addEventListener('input', updateCount);
+            updateCount();
+        }
+
+        function execCmd(cmd) {
+            document.execCommand(cmd, false, null);
+        }
+
+        function resetEditor() {
+            const ed = document.getElementById('word-sim-editor');
+            if (ed) {
+                ed.innerHTML = '<p>Ketikkan paragraf latihanmu di sini...</p>';
+                document.getElementById('word-sim-count').textContent = '6';
+            }
+        }
+
+        function renderExcelGrid() {
+            const tbody = document.getElementById('excel-sim-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = excelSimRows.map((row, idx) => `
+                <tr>
+                    <td class="border border-slate-300 p-2 text-center bg-slate-50 font-bold">${idx + 1}</td>
+                    <td class="border border-slate-300 p-2 font-semibold">${row.name}</td>
+                    <td class="border border-slate-300 p-1 text-center">
+                        <input type="number" value="${row.score}" onchange="updateExcelCell(${idx}, this.value)" class="w-20 text-center py-1 rounded border border-slate-200 font-bold text-emerald-800">
+                    </td>
+                    <td class="border border-slate-300 p-2 text-center font-bold ${row.score >= 75 ? 'text-emerald-600' : 'text-rose-600'}">
+                        ${row.score >= 75 ? 'LULUS' : 'BELAJAR LAGI'}
+                    </td>
+                </tr>
+            `).join('');
+            applyExcelFormula(activeExcelFormula);
+        }
+
+        function updateExcelCell(idx, val) {
+            excelSimRows[idx].score = Number(val) || 0;
+            renderExcelGrid();
+        }
+
+        function applyExcelFormula(type) {
+            activeExcelFormula = type;
+            const nums = excelSimRows.map(r => r.score);
+            let res = 0;
+            if (type === 'SUM') res = nums.reduce((a, b) => a + b, 0);
+            if (type === 'AVERAGE') res = (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1);
+            if (type === 'MAX') res = Math.max(...nums);
+            if (type === 'MIN') res = Math.min(...nums);
+            if (type === 'IF') res = nums.filter(n => n >= 75).length + ' Siswa Lulus';
+
+            document.getElementById('excel-formula-label').textContent = `Rumus Aktif: =${type}(B1:B4)`;
+            document.getElementById('excel-formula-result').textContent = res;
+        }
+
+        function setPptTheme(gradientClass) {
+            const canvas = document.getElementById('ppt-slide-canvas');
+            if (canvas) {
+                canvas.className = `max-w-2xl mx-auto aspect-video rounded-2xl bg-gradient-to-br ${gradientClass} text-white p-8 flex flex-col items-center justify-center text-center shadow-xl transition-all duration-300`;
+            }
+        }
+
+        // =========================================================================
+        // 7. KUIS INTERAKTIF
+        // =========================================================================
+        function selectQuizCategory(cat) {
+            currentQuizCategory = cat;
+            currentQuizIndex = 0;
+            currentQuizCorrect = 0;
+            ['word', 'excel', 'ppt', 'all'].forEach(c => {
+                const btn = document.getElementById(`qcat-${c}`);
+                if (btn) {
+                    btn.className = c === cat
+                        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-madrasah-600 text-white'
+                        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+                }
+            });
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            const pool = currentQuizCategory === 'all'
+                ? quizDatabase
+                : quizDatabase.filter(q => q.cat === currentQuizCategory);
+
+            if (pool.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada soal untuk kategori ini.</p>';
+                return;
+            }
+
+            if (currentQuizIndex >= pool.length) {
+                const finalScore = Math.round((currentQuizCorrect / pool.length) * 100);
+                if (activeStudentId) {
+                    quizScoreData = { score: finalScore, total: pool.length, category: currentQuizCategory };
+                    persistActiveStudentState();
+                    updateQuizStatBadge();
+                }
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
+                        <div class="text-4xl">🏆</div>
+                        <h3 class="font-kid text-xl font-bold text-slate-900">Kuis Selesai!</h3>
+                        <p class="text-sm text-slate-700">Nilai Kamu: <strong class="text-2xl text-emerald-700">${finalScore}</strong> (${currentQuizCorrect} dari ${pool.length} benar)</p>
+                        <button onclick="selectQuizCategory('${currentQuizCategory}')" class="px-5 py-2.5 rounded-xl bg-madrasah-600 text-white font-bold text-xs">Ulangi Kuis</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = pool[currentQuizIndex];
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between text-xs font-bold text-slate-400">
+                        <span>Soal ${currentQuizIndex + 1} dari ${pool.length}</span>
+                        <span class="uppercase">${q.cat}</span>
+                    </div>
+                    <p class="font-bold text-sm sm:text-base text-slate-900">${q.question}</p>
+                    <div class="space-y-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="answerQuiz(${idx}, ${q.answer})" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-madrasah-500 hover:bg-emerald-50/60 text-xs sm:text-sm font-semibold transition-all">
+                                <span class="inline-block w-6 h-6 rounded-lg bg-slate-100 text-center leading-6 font-bold mr-2">${['A', 'B', 'C'][idx]}</span> ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerQuiz(chosen, correct) {
+            if (chosen === correct) {
+                currentQuizCorrect++;
+                showToast('Jawaban Benar! Bagus sekali!');
+            } else {
+                showToast('Kurang tepat, tetap semangat!');
+            }
+            currentQuizIndex++;
+            renderQuiz();
+        }
+
+        function updateQuizStatBadge() {
+            const el = document.getElementById('quiz-stat-badge');
+            if (!el) return;
+            el.textContent = quizScoreData.total > 0 ? `Nilai ${quizScoreData.score} (${quizScoreData.category.toUpperCase()})` : 'Belum Ujian';
+        }
+
+        // =========================================================================
+        // 8. AUTENTIKASI & DASHBOARD GURU (SANDI: Akucintakamu)
+        // =========================================================================
+        function openTeacherGate() {
+            if (isTeacherAuthenticated) {
+                switchTab('guru');
+                return;
+            }
+            const input = document.getElementById('teacher-password-input');
+            if (input) input.value = '';
+            const modal = document.getElementById('teacher-gate-modal');
+            if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+        }
+
+        function closeTeacherGate() {
+            const modal = document.getElementById('teacher-gate-modal');
+            if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        }
+
+        function verifyTeacherPassword() {
+            const pass = document.getElementById('teacher-password-input')?.value;
+            if (pass === 'Akucintakamu') {
+                isTeacherAuthenticated = true;
+                sessionStorage.setItem('min5_teacher_auth', 'true');
+                closeTeacherGate();
+                updateRoleAccessBanner();
+                switchTab('guru');
+                showToast('Berhasil masuk ke Ruang Guru (Full Access).');
+            } else {
+                showToast('Kata sandi salah! Akses ditolak.');
+            }
+        }
+
+        function logoutTeacher() {
+            try {
+                isTeacherAuthenticated = false;
+                sessionStorage.removeItem('min5_teacher_auth');
+                updateRoleAccessBanner();
+                switchTab('word');
+                showToast('Anda telah keluar (Logout) dari Ruang Guru.');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function switchGuruSubTab(name) {
+            document.querySelectorAll('.guru-subpanel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`gpanel-${name}`);
+            if (panel) panel.classList.remove('hidden');
+
+            ['siswa', 'absensi', 'materi', 'quiz', 'laporan', 'sertifikat'].forEach(k => {
+                const btn = document.getElementById(`gsub-${k}`);
+                if (btn) {
+                    btn.className = k === name
+                        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-madrasah-600 text-white'
+                        : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+                }
+            });
+        }
+
+        function addStudentByTeacher() {
+            const name = document.getElementById('new-student-name')?.value.trim();
+            const className = document.getElementById('new-student-class')?.value;
+            const pin = document.getElementById('new-student-pin')?.value.trim();
+            if (!name || !/^\d{4}$/.test(pin)) {
+                return showToast('Isi nama siswa dan PIN tepat 4 angka!');
+            }
+            studentsRoster.push({ id: 'stu_' + Date.now(), name, className, pin, verified: false });
+            saveRoster();
+            document.getElementById('new-student-name').value = '';
+            document.getElementById('new-student-pin').value = '';
+            renderGuruStudentsTable();
+            showToast(`Siswa "${name}" berhasil ditambahkan!`);
+        }
+
+        function toggleVerifyStudent(id) {
+            const stu = studentsRoster.find(s => s.id === id);
+            if (stu) {
+                stu.verified = !stu.verified;
+                saveRoster();
+                renderGuruStudentsTable();
+            }
+        }
+
+        function deleteStudentByTeacher(id) {
+            studentsRoster = studentsRoster.filter(s => s.id !== id);
+            saveRoster();
+            renderGuruStudentsTable();
+            showToast('Data siswa dihapus.');
+        }
+
+        function renderGuruStudentsTable() {
+            const tbody = document.getElementById('guru-students-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = studentsRoster.map(s => {
+                const p = JSON.parse(localStorage.getItem(`min5_progress_${s.id}`) || 'null');
+                const doneCount = p?.completed?.length || 0;
+                const qScore = p?.quiz?.total ? `${p.quiz.score}` : '-';
+                return `
+                    <tr>
+                        <td class="p-3 font-bold text-slate-900">${s.name}</td>
+                        <td class="p-3">${s.className}</td>
+                        <td class="p-3 font-mono font-bold text-blue-700">${s.pin}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">${doneCount} Topik</span></td>
+                        <td class="p-3 font-bold">${qScore}</td>
+                        <td class="p-3">
+                            <button onclick="toggleVerifyStudent('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${s.verified ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                ${s.verified ? '✓ Sah Lab' : 'Belum Dicek'}
+                            </button>
+                        </td>
+                        <td class="p-3 text-right">
+                            <button onclick="deleteStudentByTeacher('${s.id}')" class="text-red-500 hover:text-red-700 font-bold"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderGuruAttendance() {
+            const today = getTodayISO();
+            const dateEl = document.getElementById('guru-attendance-date');
+            if (dateEl) dateEl.textContent = today;
+            const presentList = attendanceRecords[today] || [];
+            const container = document.getElementById('guru-attendance-list');
+            if (!container) return;
+            container.innerHTML = studentsRoster.map(s => {
+                const isPresent = presentList.includes(s.id);
+                return `
+                    <div onclick="toggleStudentAttendance('${s.id}')" class="cursor-pointer p-3.5 rounded-2xl border ${isPresent ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200 bg-white'} flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-xs text-slate-900">${s.name}</div>
+                            <div class="text-[11px] text-slate-500">${s.className}</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isPresent ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}">
+                            ${isPresent ? 'Hadir' : 'Alpa'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleStudentAttendance(stuId) {
+            const today = getTodayISO();
+            if (!attendanceRecords[today]) attendanceRecords[today] = [];
+            const idx = attendanceRecords[today].indexOf(stuId);
+            if (idx >= 0) attendanceRecords[today].splice(idx, 1);
+            else attendanceRecords[today].push(stuId);
+            localStorage.setItem('min5_attendance', JSON.stringify(attendanceRecords));
+            renderGuruAttendance();
+        }
+
+        function markAllPresentToday() {
+            const today = getTodayISO();
+            attendanceRecords[today] = studentsRoster.map(s => s.id);
+            localStorage.setItem('min5_attendance', JSON.stringify(attendanceRecords));
+            renderGuruAttendance();
+            showToast('Seluruh siswa ditandai hadir hari ini.');
+        }
+
+        function populateTeacherBabDropdown() {
+            const app = document.getElementById('gm-app')?.value || 'word';
+            const babSel = document.getElementById('gm-bab');
+            if (!babSel) return;
+            const base = app === 'word' ? wordCurriculumData : (app === 'excel' ? excelCurriculumData : pptCurriculumData);
+            babSel.innerHTML = base.map((b, i) => `<option value="${i}">${b.bab}</option>`).join('');
+        }
+
+        function addCustomTopicByTeacher() {
+            const app = document.getElementById('gm-app')?.value;
+            const babIndex = Number(document.getElementById('gm-bab')?.value || 0);
+            const title = document.getElementById('gm-title')?.value.trim();
+            const desc = document.getElementById('gm-desc')?.value.trim();
+            if (!title || !desc) return showToast('Lengkapi judul dan penjelasan materi!');
+
+            customTopics.push({
+                app,
+                babIndex,
+                topic: { id: 'ct_' + Date.now(), title, desc, shortcut: 'Materi Guru', mission: 'Ikuti arahan praktik Bapak Yudiansyah.' }
+            });
+            localStorage.setItem('min5_custom_topics', JSON.stringify(customTopics));
+            document.getElementById('gm-title').value = '';
+            document.getElementById('gm-desc').value = '';
+            renderAllCurriculums();
+            updateProgressUI();
+            showToast('Materi baru berhasil ditambahkan ke kurikulum!');
+        }
+
+        function addQuizQuestionByTeacher() {
+            const cat = document.getElementById('gq-cat')?.value;
+            const answer = Number(document.getElementById('gq-ans')?.value || 0);
+            const question = document.getElementById('gq-question')?.value.trim();
+            const opt0 = document.getElementById('gq-opt0')?.value.trim();
+            const opt1 = document.getElementById('gq-opt1')?.value.trim();
+            const opt2 = document.getElementById('gq-opt2')?.value.trim();
+            if (!question || !opt0 || !opt1 || !opt2) return showToast('Lengkapi pertanyaan dan semua pilihan jawaban!');
+
+            quizDatabase.push({ id: 'q_' + Date.now(), cat, question, options: [opt0, opt1, opt2], answer });
+            document.getElementById('gq-question').value = '';
+            document.getElementById('gq-opt0').value = '';
+            document.getElementById('gq-opt1').value = '';
+            document.getElementById('gq-opt2').value = '';
+            renderGuruQuizList();
+            showToast('Soal baru berhasil ditambahkan!');
+        }
+
+        function renderGuruQuizList() {
+            const list = document.getElementById('guru-quiz-list');
+            if (!list) return;
+            list.innerHTML = quizDatabase.map((q, i) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs">
+                    <div>
+                        <span class="font-bold uppercase text-madrasah-700 mr-1">[${q.cat}]</span>
+                        <span class="font-semibold text-slate-800">${q.question}</span>
+                    </div>
+                    <button onclick="deleteQuizQuestion(${i})" class="text-red-500 hover:text-red-700 font-bold shrink-0">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteQuizQuestion(idx) {
+            quizDatabase.splice(idx, 1);
+            renderGuruQuizList();
+            showToast('Soal dihapus.');
+        }
+
+        function exportStudentsCSV() {
+            let csv = 'Nama Siswa,Kelas,PIN,Topik Selesai,Skor Kuis\n';
+            studentsRoster.forEach(s => {
+                const p = JSON.parse(localStorage.getItem(`min5_progress_${s.id}`) || 'null');
+                csv += `"${s.name}","${s.className}","${s.pin}",${p?.completed?.length || 0},${p?.quiz?.score || 0}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Rekap_Ekskul_MIN5_${getTodayISO()}.csv`;
+            a.click();
+        }
+
+        function exportFullDatabaseJSON() {
+            const payload = { studentsRoster, customTopics, attendanceRecords, certSettings, quizDatabase };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Backup_Ekskul_MIN5_${getTodayISO()}.json`;
+            a.click();
+            showToast('Backup database .JSON berhasil diunduh.');
+        }
+
+        function importFullDatabaseJSON(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.studentsRoster) { studentsRoster = data.studentsRoster; saveRoster(); }
+                    if (data.customTopics) { customTopics = data.customTopics; localStorage.setItem('min5_custom_topics', JSON.stringify(customTopics)); }
+                    if (data.attendanceRecords) { attendanceRecords = data.attendanceRecords; localStorage.setItem('min5_attendance', JSON.stringify(attendanceRecords)); }
+                    if (data.certSettings) { certSettings = data.certSettings; localStorage.setItem('min5_cert_settings', JSON.stringify(certSettings)); }
+                    renderGuruStudentsTable();
+                    renderAllCurriculums();
+                    showToast('Database berhasil dipulihkan dari file backup!');
+                } catch (err) {
+                    showToast('Format file backup tidak valid.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function populateCertStudentDropdown() {
+            const sel = document.getElementById('cert-student-select');
+            if (sel) {
+                sel.innerHTML = studentsRoster.map(s => `<option value="${s.id}">${s.name} (${s.className})</option>`).join('');
+            }
+            document.getElementById('cert-kop1').value = certSettings.kop1;
+            document.getElementById('cert-kop2').value = certSettings.kop2;
+            document.getElementById('cert-number').value = certSettings.number;
+            document.getElementById('cert-head-name').value = certSettings.headName;
+            document.getElementById('cert-head-nip').value = certSettings.headNip;
+            document.getElementById('cert-teacher-name').value = certSettings.teacherName;
+            document.getElementById('cert-teacher-nip').value = certSettings.teacherNip;
+            updateCertificatePreview();
+        }
+
+        function saveAndRefreshCertSettings() {
+            certSettings = {
+                kop1: document.getElementById('cert-kop1').value,
+                kop2: document.getElementById('cert-kop2').value,
+                number: document.getElementById('cert-number').value,
+                headName: document.getElementById('cert-head-name').value,
+                headNip: document.getElementById('cert-head-nip').value,
+                teacherName: document.getElementById('cert-teacher-name').value,
+                teacherNip: document.getElementById('cert-teacher-nip').value
+            };
+            localStorage.setItem('min5_cert_settings', JSON.stringify(certSettings));
+            applyCertSettingsToPreview();
+        }
+
+        function applyCertSettingsToPreview() {
+            document.getElementById('prev-kop1').textContent = certSettings.kop1;
+            document.getElementById('prev-kop2').textContent = certSettings.kop2;
+            document.getElementById('prev-cert-number').textContent = 'Nomor: ' + certSettings.number;
+            document.getElementById('prev-head-name').textContent = certSettings.headName;
+            document.getElementById('prev-head-nip').textContent = certSettings.headNip;
+            document.getElementById('prev-teacher-name').textContent = certSettings.teacherName;
+            document.getElementById('prev-teacher-nip').textContent = certSettings.teacherNip;
+        }
+
+        function updateCertificatePreview() {
+            applyCertSettingsToPreview();
+            const stuId = document.getElementById('cert-student-select')?.value;
+            const stu = studentsRoster.find(s => s.id === stuId);
+            if (stu) {
+                document.getElementById('prev-student-name').textContent = stu.name;
+                document.getElementById('prev-student-class').textContent = `Siswa ${stu.className} • MIN 5 Sukabumi`;
+            }
+            const pred = document.getElementById('cert-predicate')?.value || 'SANGAT MEMUASKAN';
+            document.getElementById('prev-predicate').textContent = pred;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3400);
+        }
+
+        // =========================================================================
+        // 9. INISIALISASI SAAT HALAMAN DIMUAT
+        // =========================================================================
+        window.onload = function () {
+            loadActiveStudentState();
+            updateStudentGreeting();
+            updateRoleAccessBanner();
+            updateQuizStatBadge();
+            renderAllCurriculums();
+            updateProgressUI();
+            setupEditorListener();
+            renderExcelGrid();
+            renderQuiz();
+
+            const todayLabel = document.getElementById('today-date-label');
+            if (todayLabel) todayLabel.textContent = `Tanggal: ${getTodayISO()} • Pukul 14.30 WIB`;
+        };
+    </script>
+</body>
+</html>
